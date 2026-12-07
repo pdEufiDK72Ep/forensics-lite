@@ -1,0 +1,36 @@
+{
+  "note": "synthetic teaching layout; not real evidence",
+  "block_size": 512,
+  "entries": [
+    {
+      "type": "jpeg",
+      "offset": 0,
+      "size": 23776
+    },
+    {
+      "type": "zip",
+      "offset": 24064,
+      "size": 155
+    },
+    {
+      "type": "pdf",
+      "offset": 24576,
+      "size": 81
+    },
+    {
+      "type": "gif",
+      "offset": 25088,
+      "size": 34988
+    },
+    {
+      "type": "bmp",
+      "offset": 60416,
+      "size": 230454
+    },
+    {
+      "type": "fragmented_png",
+      "offset": 291328,
+      "size": 231286
+    }
+  ]
+}
