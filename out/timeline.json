@@ -1,0 +1,122 @@
+{
+  "event_count": 14,
+  "unparsed_count": 0,
+  "skew_applied_seconds": 0.0,
+  "source_skew": {},
+  "naive_offset_seconds": 0.0,
+  "reference_date": "2026-11-30",
+  "events": [
+    {
+      "timestamp_raw": "2026-11-30T00:00:00",
+      "timestamp_kind": "accessed",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T00:00:00",
+      "timestamp_kind": "accessed",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "created",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "modified",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "created",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "modified",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "created",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "modified",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "mft_changed",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "accessed",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "created",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "modified",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "mft_changed",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "accessed",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    }
+  ]
+}

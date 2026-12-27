@@ -1,0 +1,11 @@
+{
+  "label": "Source document",
+  "source": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\source_document.txt",
+  "source_size_bytes": 539,
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\source.img",
+  "image_size_bytes": 539,
+  "block_size": 1048576,
+  "sha256": "241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16",
+  "acquired_utc": "2026-12-27T07:15:59+00:00",
+  "method": "sequential raw read/write (dd-equivalent)"
+}

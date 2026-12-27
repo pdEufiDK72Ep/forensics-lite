@@ -1,0 +1,70 @@
+{
+  "image": "data/gpt.img",
+  "mbr": {
+    "valid": true,
+    "signature": "55AA",
+    "partitions": [
+      {
+        "index": 1,
+        "bootable": true,
+        "type": "0xee",
+        "start_lba": 1,
+        "sector_count": 16383,
+        "start_byte": 512,
+        "size_bytes": 8388096,
+        "is_protective_gpt": true
+      },
+      {
+        "index": 2,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      },
+      {
+        "index": 3,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      },
+      {
+        "index": 4,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      }
+    ]
+  },
+  "gpt": {
+    "valid": true,
+    "sector_size": 512,
+    "header_crc_valid": true,
+    "partition_table_crc_valid": true,
+    "disk_guid": "00000000-0000-0000-0000-000000000000",
+    "partitions": [
+      {
+        "index": 1,
+        "type_guid": "28732ac1-1ff8-d211-ba4b-00a0c93ec93b",
+        "unique_guid": "03020100-0504-0706-0809-0a0b0c0d0e0f",
+        "start_lba": 34,
+        "end_lba": 2048,
+        "start_byte": 17408,
+        "size_bytes": 1031680,
+        "name": "EFI System"
+      }
+    ]
+  },
+  "sector_size": 512,
+  "detected_layout": "GPT"
+}

@@ -1,0 +1,48 @@
+{
+  "image": "data/fat32.img",
+  "offset": 0,
+  "bpb": {
+    "bytes_per_sector": 512,
+    "sectors_per_cluster": 1,
+    "reserved_sectors": 4,
+    "fat_count": 2,
+    "fat_size_sectors": 8,
+    "total_sectors": 28,
+    "root_cluster": 2,
+    "oem": "MSDOS5.0",
+    "fat_type_label": "FAT32",
+    "is_fat32": true,
+    "data_offset": 10240,
+    "fat_offset": 2048,
+    "cluster_size": 512
+  },
+  "entries": [
+    {
+      "path": "/README.TXT",
+      "short_name": "README.TXT",
+      "long_name": "",
+      "deleted": false,
+      "directory": false,
+      "attributes": "0x20",
+      "size_bytes": 37,
+      "first_cluster": 3,
+      "created": "2026-11-30T10:15:00",
+      "modified": "2026-11-30T10:15:00",
+      "accessed": "2026-11-30T00:00:00"
+    },
+    {
+      "path": "/åECRET.TXT",
+      "short_name": "åECRET.TXT",
+      "long_name": "",
+      "deleted": true,
+      "directory": false,
+      "attributes": "0x20",
+      "size_bytes": 128,
+      "first_cluster": 4,
+      "created": "2026-11-30T10:15:00",
+      "modified": "2026-11-30T10:15:00",
+      "accessed": "2026-11-30T00:00:00"
+    }
+  ],
+  "deleted_count": 1
+}

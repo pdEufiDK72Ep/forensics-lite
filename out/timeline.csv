@@ -1,0 +1,15 @@
+timestamp_utc,timestamp_kind,source,reference_id,summary
+2026-11-30T00:00:00+00:00,accessed,fat.json,,/README.TXT
+2026-11-30T00:00:00+00:00,accessed,fat.json,,/åECRET.TXT
+2026-11-30T10:15:00+00:00,created,fat.json,,/README.TXT
+2026-11-30T10:15:00+00:00,modified,fat.json,,/README.TXT
+2026-11-30T10:15:00+00:00,created,fat.json,,/åECRET.TXT
+2026-11-30T10:15:00+00:00,modified,fat.json,,/åECRET.TXT
+2026-11-30T11:00:00+00:00,created,ntfs.json,MFT-0,Report.pdf
+2026-11-30T11:00:00+00:00,modified,ntfs.json,MFT-0,Report.pdf
+2026-11-30T11:00:00+00:00,mft_changed,ntfs.json,MFT-0,Report.pdf
+2026-11-30T11:00:00+00:00,accessed,ntfs.json,MFT-0,Report.pdf
+2026-11-30T11:00:00+00:00,created,ntfs.json,MFT-1,DeletedNote.txt
+2026-11-30T11:00:00+00:00,modified,ntfs.json,MFT-1,DeletedNote.txt
+2026-11-30T11:00:00+00:00,mft_changed,ntfs.json,MFT-1,DeletedNote.txt
+2026-11-30T11:00:00+00:00,accessed,ntfs.json,MFT-1,DeletedNote.txt

@@ -1,0 +1,538 @@
+fslite run output (synthetic data)
+
+$ python fslite.py verify hash --file data/source_document.txt
+{
+  "file": "data/source_document.txt",
+  "sha256": "241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16"
+}
+
+
+$ python fslite.py verify acquire --input data/source_document.txt --output out/source.img --label Source document
+{
+  "label": "Source document",
+  "source": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\source_document.txt",
+  "source_size_bytes": 539,
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\source.img",
+  "image_size_bytes": 539,
+  "block_size": 1048576,
+  "sha256": "241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16",
+  "acquired_utc": "2026-12-27T07:15:59+00:00",
+  "method": "sequential raw read/write (dd-equivalent)"
+}
+
+
+$ python fslite.py verify image --image out/source.img --sha256 241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16
+{
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\source.img",
+  "expected_sha256": "241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16",
+  "actual_sha256": "241abae78b5e58035ff6695800be4da166d9ac7933b9309369ec2c36835eec16",
+  "match": true,
+  "verified_utc": "2026-12-27T07:15:59+00:00"
+}
+
+
+$ python fslite.py fs volume --image data/gpt.img --out out/volume.json
+{
+  "image": "data/gpt.img",
+  "mbr": {
+    "valid": true,
+    "signature": "55AA",
+    "partitions": [
+      {
+        "index": 1,
+        "bootable": true,
+        "type": "0xee",
+        "start_lba": 1,
+        "sector_count": 16383,
+        "start_byte": 512,
+        "size_bytes": 8388096,
+        "is_protective_gpt": true
+      },
+      {
+        "index": 2,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      },
+      {
+        "index": 3,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      },
+      {
+        "index": 4,
+        "bootable": false,
+        "type": "0x00",
+        "start_lba": 0,
+        "sector_count": 0,
+        "start_byte": 0,
+        "size_bytes": 0,
+        "is_protective_gpt": false
+      }
+    ]
+  },
+  "gpt": {
+    "valid": true,
+    "sector_size": 512,
+    "header_crc_valid": true,
+    "partition_table_crc_valid": true,
+    "disk_guid": "00000000-0000-0000-0000-000000000000",
+    "partitions": [
+      {
+        "index": 1,
+        "type_guid": "28732ac1-1ff8-d211-ba4b-00a0c93ec93b",
+        "unique_guid": "03020100-0504-0706-0809-0a0b0c0d0e0f",
+        "start_lba": 34,
+        "end_lba": 2048,
+        "start_byte": 17408,
+        "size_bytes": 1031680,
+        "name": "EFI System"
+      }
+    ]
+  },
+  "sector_size": 512,
+  "detected_layout": "GPT"
+}
+
+
+$ python fslite.py fs fat --image data/fat32.img --out out/fat.json
+{
+  "image": "data/fat32.img",
+  "offset": 0,
+  "bpb": {
+    "bytes_per_sector": 512,
+    "sectors_per_cluster": 1,
+    "reserved_sectors": 4,
+    "fat_count": 2,
+    "fat_size_sectors": 8,
+    "total_sectors": 28,
+    "root_cluster": 2,
+    "oem": "MSDOS5.0",
+    "fat_type_label": "FAT32",
+    "is_fat32": true,
+    "data_offset": 10240,
+    "fat_offset": 2048,
+    "cluster_size": 512
+  },
+  "entries": [
+    {
+      "path": "/README.TXT",
+      "short_name": "README.TXT",
+      "long_name": "",
+      "deleted": false,
+      "directory": false,
+      "attributes": "0x20",
+      "size_bytes": 37,
+      "first_cluster": 3,
+      "created": "2026-11-30T10:15:00",
+      "modified": "2026-11-30T10:15:00",
+      "accessed": "2026-11-30T00:00:00"
+    },
+    {
+      "path": "/åECRET.TXT",
+      "short_name": "åECRET.TXT",
+      "long_name": "",
+      "deleted": true,
+      "directory": false,
+      "attributes": "0x20",
+      "size_bytes": 128,
+      "first_cluster": 4,
+      "created": "2026-11-30T10:15:00",
+      "modified": "2026-11-30T10:15:00",
+      "accessed": "2026-11-30T00:00:00"
+    }
+  ],
+  "deleted_count": 1
+}
+
+
+$ python fslite.py fs ntfs --image data/ntfs.img --out out/ntfs.json
+{
+  "image": "data/ntfs.img",
+  "boot": {
+    "bytes_per_sector": 512,
+    "sectors_per_cluster": 1,
+    "mft_lcn": 16,
+    "mft_offset": 8192,
+    "clusters_per_mft_record": 1,
+    "mft_record_size": 512,
+    "cluster_size": 512
+  },
+  "records": [
+    {
+      "record_number": 0,
+      "valid": true,
+      "in_use": true,
+      "is_directory": false,
+      "sequence": 1,
+      "update_sequence_number": 43690,
+      "used_size": 332,
+      "allocated_size": 512,
+      "attributes": [
+        {
+          "type": "0x00000010",
+          "non_resident": false,
+          "length": 96,
+          "resident_size": 72,
+          "standard_information": {
+            "created": "2026-11-30T11:00:00+00:00",
+            "modified": "2026-11-30T11:00:00+00:00",
+            "mft_changed": "2026-11-30T11:00:00+00:00",
+            "accessed": "2026-11-30T11:00:00+00:00"
+          }
+        },
+        {
+          "type": "0x00000030",
+          "non_resident": false,
+          "length": 110,
+          "resident_size": 86,
+          "file_name": {
+            "name": "Report.pdf",
+            "namespace": 1,
+            "times": {
+              "created": "2026-11-01T09:00:00+00:00",
+              "modified": "2026-11-01T09:00:00+00:00",
+              "mft_changed": "2026-11-01T09:00:00+00:00",
+              "accessed": "2026-11-01T09:00:00+00:00"
+            },
+            "parent_reference": 5,
+            "allocated_size": 4096,
+            "real_size": 900
+          }
+        },
+        {
+          "type": "0x00000080",
+          "non_resident": true,
+          "length": 70,
+          "allocated_size": 1536,
+          "real_size": 900,
+          "data_resident": false,
+          "data_runs": [
+            {
+              "lcn": 16,
+              "length_clusters": 2
+            },
+            {
+              "lcn": 21,
+              "length_clusters": 1
+            }
+          ]
+        }
+      ],
+      "timestamps": {
+        "created": "2026-11-30T11:00:00+00:00",
+        "modified": "2026-11-30T11:00:00+00:00",
+        "mft_changed": "2026-11-30T11:00:00+00:00",
+        "accessed": "2026-11-30T11:00:00+00:00"
+      },
+      "timestomp_indicators": [
+        "$SI and $FN created differ: SI=2026-11-30T11:00:00+00:00 FN=2026-11-01T09:00:00+00:00",
+        "$SI and $FN modified differ: SI=2026-11-30T11:00:00+00:00 FN=2026-11-01T09:00:00+00:00"
+      ]
+    },
+    {
+      "record_number": 1,
+      "valid": true,
+      "in_use": false,
+      "is_directory": false,
+      "sequence": 1,
+      "update_sequence_number": 43690,
+      "used_size": 319,
+      "allocated_size": 512,
+      "attributes": [
+        {
+          "type": "0x00000010",
+          "non_resident": false,
+          "length": 96,
+          "resident_size": 72,
+          "standard_information": {
+            "created": "2026-11-30T11:00:00+00:00",
+            "modified": "2026-11-30T11:00:00+00:00",
+            "mft_changed": "2026-11-30T11:00:00+00:00",
+            "accessed": "2026-11-30T11:00:00+00:00"
+          }
+        },
+        {
+          "type": "0x00000030",
+          "non_resident": false,
+          "length": 120,
+          "resident_size": 96,
+          "file_name": {
+            "name": "DeletedNote.txt",
+            "namespace": 1,
+            "times": {
+              "created": "2026-11-30T11:00:00+00:00",
+              "modified": "2026-11-30T11:00:00+00:00",
+              "mft_changed": "2026-11-30T11:00:00+00:00",
+              "accessed": "2026-11-30T11:00:00+00:00"
+            },
+            "parent_reference": 5,
+            "allocated_size": 4096,
+            "real_size": 900
+          }
+        },
+        {
+          "type": "0x00000080",
+          "non_resident": false,
+          "length": 47,
+          "resident_size": 23,
+          "data_resident": true,
+          "data_size": 23,
+          "data_preview_hex": "53594e544845544943205245534944454e542044415441"
+        }
+      ],
+      "timestamps": {
+        "created": "2026-11-30T11:00:00+00:00",
+        "modified": "2026-11-30T11:00:00+00:00",
+        "mft_changed": "2026-11-30T11:00:00+00:00",
+        "accessed": "2026-11-30T11:00:00+00:00"
+      },
+      "timestomp_indicators": []
+    }
+  ],
+  "allocated_records": 1,
+  "deleted_records": 1
+}
+
+
+$ python fslite.py timeline build --inputs out/fat.json out/ntfs.json --out out/timeline.json --csv out/timeline.csv
+{
+  "event_count": 14,
+  "unparsed_count": 0,
+  "skew_applied_seconds": 0.0,
+  "source_skew": {},
+  "naive_offset_seconds": 0.0,
+  "reference_date": "2026-11-30",
+  "events": [
+    {
+      "timestamp_raw": "2026-11-30T00:00:00",
+      "timestamp_kind": "accessed",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T00:00:00",
+      "timestamp_kind": "accessed",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "created",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "modified",
+      "source": "fat.json",
+      "summary": "/README.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "created",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T10:15:00",
+      "timestamp_kind": "modified",
+      "source": "fat.json",
+      "summary": "/åECRET.TXT",
+      "reference_id": "",
+      "timestamp_utc": "2026-11-30T10:15:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "created",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "modified",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "mft_changed",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "accessed",
+      "source": "ntfs.json",
+      "summary": "Report.pdf",
+      "reference_id": "MFT-0",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "created",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "modified",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "mft_changed",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    },
+    {
+      "timestamp_raw": "2026-11-30T11:00:00+00:00",
+      "timestamp_kind": "accessed",
+      "source": "ntfs.json",
+      "summary": "DeletedNote.txt",
+      "reference_id": "MFT-1",
+      "timestamp_utc": "2026-11-30T11:00:00+00:00"
+    }
+  ]
+}
+
+
+$ python fslite.py carve signatures --image data/exam_image.img --out out/carved
+{
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\exam_image.img",
+  "types": [
+    "jpeg",
+    "png",
+    "pdf",
+    "zip",
+    "gif",
+    "bmp"
+  ],
+  "carved_count": 5,
+  "carved": [
+    {
+      "type": "jpeg",
+      "method": "header-footer",
+      "header_offset": 0,
+      "footer_offset": 23774,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\jpeg_00000000.jpg",
+      "size_bytes": 23776,
+      "sha256": "562e517227028be3014091d696ccc0b2b8bdb83e022859d28fdc10b15f1e4875"
+    },
+    {
+      "type": "pdf",
+      "method": "header-footer",
+      "header_offset": 24576,
+      "footer_offset": 24651,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\pdf_00006000.pdf",
+      "size_bytes": 81,
+      "sha256": "bfd82c7adf221fbc38679e897dc819039b219d0226723889e8f4f592246c51fa"
+    },
+    {
+      "type": "zip",
+      "method": "header-footer",
+      "header_offset": 24064,
+      "footer_offset": 24197,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\zip_00005e00.zip",
+      "size_bytes": 155,
+      "sha256": "0c35158db252f68d5f4f7eda36cf060bc369d63ec0c5bf9b5a5842e12a554f3a"
+    },
+    {
+      "type": "gif",
+      "method": "header-footer",
+      "header_offset": 25088,
+      "footer_offset": 60075,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\gif_00006200.gif",
+      "size_bytes": 34988,
+      "sha256": "a6269e3b9e8ec4bd744bbb3d156db4c63a8bc27e086d5b92f13168c9190ec083"
+    },
+    {
+      "type": "bmp",
+      "method": "header-size",
+      "header_offset": 60416,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\bmp_0000ec00.bmp",
+      "size_bytes": 230454,
+      "sha256": "b3f8b97348453e120c53833b70dac5030cbcd7352055e706d9703b6071a801a3"
+    }
+  ]
+}
+
+
+$ python fslite.py carve bgc --image data/exam_image.img --out out/bgc --type png --block-size 512 --max-gap-blocks 6
+{
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\exam_image.img",
+  "type": "png",
+  "block_size": 512,
+  "max_gap_blocks": 6,
+  "candidates_tested": 224,
+  "recovered_count": 1,
+  "recovered": [
+    {
+      "type": "png",
+      "method": "BGC",
+      "gap_blocks": 1,
+      "gap_start_byte": 406016,
+      "gap_size_bytes": 512,
+      "header_offset": 291328,
+      "footer_offset": 522602,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\bgc\\bgc_png_00047200.png",
+      "size_bytes": 230774,
+      "sha256": "99ad275bde30f677e099109254ee65e93a9ca61b1b2e3efadd251e158eb96193"
+    }
+  ]
+}
+
+
+$ python fslite.py verify compare --reference data/originals/original.png --candidate C:\Users\SKuld\WorkBuddy\2026-11-30-22-28-28\forensics-lite\out\bgc\bgc_png_00047200.png
+{
+  "reference": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\originals\\original.png",
+  "reference_sha256": "99ad275bde30f677e099109254ee65e93a9ca61b1b2e3efadd251e158eb96193",
+  "candidate": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\bgc\\bgc_png_00047200.png",
+  "candidate_sha256": "99ad275bde30f677e099109254ee65e93a9ca61b1b2e3efadd251e158eb96193",
+  "match": true,
+  "supports": "identical content of the two compared files",
+  "limit": "content identity only; not authorship, timing, or admissibility"
+}
+
+
+$ Pillow independent decode of recovered PNG
+format: PNG, size: 320 x 240
+
+$ python -m unittest discover -s tests
+................................
+----------------------------------------------------------------------
+Ran 32 tests in 1.169s
+
+OK

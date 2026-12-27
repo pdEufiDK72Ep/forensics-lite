@@ -1,0 +1,58 @@
+{
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\exam_image.img",
+  "types": [
+    "jpeg",
+    "png",
+    "pdf",
+    "zip",
+    "gif",
+    "bmp"
+  ],
+  "carved_count": 5,
+  "carved": [
+    {
+      "type": "jpeg",
+      "method": "header-footer",
+      "header_offset": 0,
+      "footer_offset": 23774,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\jpeg_00000000.jpg",
+      "size_bytes": 23776,
+      "sha256": "562e517227028be3014091d696ccc0b2b8bdb83e022859d28fdc10b15f1e4875"
+    },
+    {
+      "type": "pdf",
+      "method": "header-footer",
+      "header_offset": 24576,
+      "footer_offset": 24651,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\pdf_00006000.pdf",
+      "size_bytes": 81,
+      "sha256": "bfd82c7adf221fbc38679e897dc819039b219d0226723889e8f4f592246c51fa"
+    },
+    {
+      "type": "zip",
+      "method": "header-footer",
+      "header_offset": 24064,
+      "footer_offset": 24197,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\zip_00005e00.zip",
+      "size_bytes": 155,
+      "sha256": "0c35158db252f68d5f4f7eda36cf060bc369d63ec0c5bf9b5a5842e12a554f3a"
+    },
+    {
+      "type": "gif",
+      "method": "header-footer",
+      "header_offset": 25088,
+      "footer_offset": 60075,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\gif_00006200.gif",
+      "size_bytes": 34988,
+      "sha256": "a6269e3b9e8ec4bd744bbb3d156db4c63a8bc27e086d5b92f13168c9190ec083"
+    },
+    {
+      "type": "bmp",
+      "method": "header-size",
+      "header_offset": 60416,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\carved\\bmp_0000ec00.bmp",
+      "size_bytes": 230454,
+      "sha256": "b3f8b97348453e120c53833b70dac5030cbcd7352055e706d9703b6071a801a3"
+    }
+  ]
+}

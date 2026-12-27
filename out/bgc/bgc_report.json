@@ -1,0 +1,22 @@
+{
+  "image": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\data\\exam_image.img",
+  "type": "png",
+  "block_size": 512,
+  "max_gap_blocks": 6,
+  "candidates_tested": 224,
+  "recovered_count": 1,
+  "recovered": [
+    {
+      "type": "png",
+      "method": "BGC",
+      "gap_blocks": 1,
+      "gap_start_byte": 406016,
+      "gap_size_bytes": 512,
+      "header_offset": 291328,
+      "footer_offset": 522602,
+      "path": "C:\\Users\\SKuld\\WorkBuddy\\2026-11-30-22-28-28\\forensics-lite\\out\\bgc\\bgc_png_00047200.png",
+      "size_bytes": 230774,
+      "sha256": "99ad275bde30f677e099109254ee65e93a9ca61b1b2e3efadd251e158eb96193"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "image": "data/ntfs.img",
+  "boot": {
+    "bytes_per_sector": 512,
+    "sectors_per_cluster": 1,
+    "mft_lcn": 16,
+    "mft_offset": 8192,
+    "clusters_per_mft_record": 1,
+    "mft_record_size": 512,
+    "cluster_size": 512
+  },
+  "records": [
+    {
+      "record_number": 0,
+      "valid": true,
+      "in_use": true,
+      "is_directory": false,
+      "sequence": 1,
+      "update_sequence_number": 43690,
+      "used_size": 332,
+      "allocated_size": 512,
+      "attributes": [
+        {
+          "type": "0x00000010",
+          "non_resident": false,
+          "length": 96,
+          "resident_size": 72,
+          "standard_information": {
+            "created": "2026-11-30T11:00:00+00:00",
+            "modified": "2026-11-30T11:00:00+00:00",
+            "mft_changed": "2026-11-30T11:00:00+00:00",
+            "accessed": "2026-11-30T11:00:00+00:00"
+          }
+        },
+        {
+          "type": "0x00000030",
+          "non_resident": false,
+          "length": 110,
+          "resident_size": 86,
+          "file_name": {
+            "name": "Report.pdf",
+            "namespace": 1,
+            "times": {
+              "created": "2026-11-01T09:00:00+00:00",
+              "modified": "2026-11-01T09:00:00+00:00",
+              "mft_changed": "2026-11-01T09:00:00+00:00",
+              "accessed": "2026-11-01T09:00:00+00:00"
+            },
+            "parent_reference": 5,
+            "allocated_size": 4096,
+            "real_size": 900
+          }
+        },
+        {
+          "type": "0x00000080",
+          "non_resident": true,
+          "length": 70,
+          "allocated_size": 1536,
+          "real_size": 900,
+          "data_resident": false,
+          "data_runs": [
+            {
+              "lcn": 16,
+              "length_clusters": 2
+            },
+            {
+              "lcn": 21,
+              "length_clusters": 1
+            }
+          ]
+        }
+      ],
+      "timestamps": {
+        "created": "2026-11-30T11:00:00+00:00",
+        "modified": "2026-11-30T11:00:00+00:00",
+        "mft_changed": "2026-11-30T11:00:00+00:00",
+        "accessed": "2026-11-30T11:00:00+00:00"
+      },
+      "timestomp_indicators": [
+        "$SI and $FN created differ: SI=2026-11-30T11:00:00+00:00 FN=2026-11-01T09:00:00+00:00",
+        "$SI and $FN modified differ: SI=2026-11-30T11:00:00+00:00 FN=2026-11-01T09:00:00+00:00"
+      ]
+    },
+    {
+      "record_number": 1,
+      "valid": true,
+      "in_use": false,
+      "is_directory": false,
+      "sequence": 1,
+      "update_sequence_number": 43690,
+      "used_size": 319,
+      "allocated_size": 512,
+      "attributes": [
+        {
+          "type": "0x00000010",
+          "non_resident": false,
+          "length": 96,
+          "resident_size": 72,
+          "standard_information": {
+            "created": "2026-11-30T11:00:00+00:00",
+            "modified": "2026-11-30T11:00:00+00:00",
+            "mft_changed": "2026-11-30T11:00:00+00:00",
+            "accessed": "2026-11-30T11:00:00+00:00"
+          }
+        },
+        {
+          "type": "0x00000030",
+          "non_resident": false,
+          "length": 120,
+          "resident_size": 96,
+          "file_name": {
+            "name": "DeletedNote.txt",
+            "namespace": 1,
+            "times": {
+              "created": "2026-11-30T11:00:00+00:00",
+              "modified": "2026-11-30T11:00:00+00:00",
+              "mft_changed": "2026-11-30T11:00:00+00:00",
+              "accessed": "2026-11-30T11:00:00+00:00"
+            },
+            "parent_reference": 5,
+            "allocated_size": 4096,
+            "real_size": 900
+          }
+        },
+        {
+          "type": "0x00000080",
+          "non_resident": false,
+          "length": 47,
+          "resident_size": 23,
+          "data_resident": true,
+          "data_size": 23,
+          "data_preview_hex": "53594e544845544943205245534944454e542044415441"
+        }
+      ],
+      "timestamps": {
+        "created": "2026-11-30T11:00:00+00:00",
+        "modified": "2026-11-30T11:00:00+00:00",
+        "mft_changed": "2026-11-30T11:00:00+00:00",
+        "accessed": "2026-11-30T11:00:00+00:00"
+      },
+      "timestomp_indicators": []
+    }
+  ],
+  "allocated_records": 1,
+  "deleted_records": 1
+}
